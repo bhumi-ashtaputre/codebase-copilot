@@ -1,0 +1,7 @@
+google-genai
+chromadb
+sentence-transformers
+rank-bm25
+networkx
+python-dotenv
+typer
