@@ -53,6 +53,13 @@ def _collect(node, source, rel_path, chunks, parent=None):
             kind = "method" if parent else "function"
             chunks.append(_make_chunk(child, source, rel_path, name, kind))
 
+def _make_ids_unique(chunks):
+    counts = {}
+    for chunk in chunks:
+        counts[chunk.id] = counts.get(chunk.id, 0) + 1
+    for chunk in chunks:
+        if counts[chunk.id] > 1:
+            chunk.id = f"{chunk.id}@L{chunk.start_line}"
 
 def parse_file(path, repo_root):
     source = path.read_text(encoding="utf-8")
@@ -60,6 +67,7 @@ def parse_file(path, repo_root):
     rel_path = path.relative_to(repo_root).as_posix()
     chunks = []
     _collect(tree, source, rel_path, chunks)
+    _make_ids_unique(chunks)
     return chunks
 
 
