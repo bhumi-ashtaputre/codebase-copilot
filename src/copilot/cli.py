@@ -20,14 +20,27 @@ def index(
 def ask(
     question: str = typer.Argument(..., help="Your question, in quotes"),
     top_k: int = typer.Option(3, "--top-k", "-k", help="Number of direct matches"),
+    agent: bool = typer.Option(
+        False, "--agent", help="Let the model explore the code step by step"
+    ),
 ):
     """Ask a question about the indexed codebase."""
-    from copilot.llm import answer
-    from copilot.retriever import Retriever
-
     if not config.CHROMA_DIR.exists():
         typer.echo("No index found. Run: copilot index <path-to-repo>")
         raise typer.Exit(code=1)
+
+    if agent:
+        from copilot.agent import Agent
+
+        text, sources = Agent().run(question)
+        typer.echo("\n" + text)
+        typer.echo("\nCode read:")
+        for chunk_id in sources:
+            typer.echo(f"  {chunk_id}")
+        return
+
+    from copilot.llm import answer
+    from copilot.retriever import Retriever
 
     results = Retriever().search(question, top_k=top_k)
     typer.echo(answer(question, results))
