@@ -1,0 +1,34 @@
+{
+  "vector only": {
+    "hit@1": 0.05,
+    "hit@3": 0.3,
+    "hit@5": 0.4,
+    "in_context": 0.4,
+    "mrr": 0.175,
+    "avg_context": 5.0
+  },
+  "keyword (BM25)": {
+    "hit@1": 0.1,
+    "hit@3": 0.15,
+    "hit@5": 0.2,
+    "in_context": 0.2,
+    "mrr": 0.12916666666666668,
+    "avg_context": 5.0
+  },
+  "hybrid (RRF)": {
+    "hit@1": 0.15,
+    "hit@3": 0.3,
+    "hit@5": 0.35,
+    "in_context": 0.35,
+    "mrr": 0.21833333333333332,
+    "avg_context": 5.0
+  },
+  "hybrid + graph": {
+    "hit@1": 0.15,
+    "hit@3": 0.3,
+    "hit@5": 0.35,
+    "in_context": 0.45,
+    "mrr": 0.2231263616557734,
+    "avg_context": 28.5
+  }
+}
