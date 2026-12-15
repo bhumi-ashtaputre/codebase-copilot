@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is the current security setting for requests coming from other websites?",
+    "expected_id": "sessions.py::SessionInterface.get_cookie_samesite"
+  },
+  {
+    "question": "How are global variables added to the data used to display a page?",
+    "expected_id": "app.py::Flask.update_template_context"
+  },
+  {
+    "question": "How can I use a function defined in a template file within my Python code?",
+    "expected_id": "helpers.py::get_template_attribute"
+  },
+  {
+    "question": "How can I tell if an upload is missing because it was sent incorrectly?",
+    "expected_id": "debughelpers.py::attach_enctype_error_multidict"
+  },
+  {
+    "question": "How can I add extra layers of functionality to the web service without losing access to the original object?",
+    "expected_id": "app.py::Flask.wsgi_app"
+  },
+  {
+    "question": "How do I handle a request to fetch a page?",
+    "expected_id": "sansio/scaffold.py::Scaffold.get"
+  },
+  {
+    "question": "How are cleanup tasks handled when the environment shuts down?",
+    "expected_id": "app.py::Flask.do_teardown_appcontext"
+  },
+  {
+    "question": "How can I make specific data available to every page automatically?",
+    "expected_id": "sansio/scaffold.py::Scaffold.context_processor"
+  },
+  {
+    "question": "How can I simulate running terminal commands for my tests?",
+    "expected_id": "app.py::Flask.test_cli_runner"
+  },
+  {
+    "question": "What variables are automatically available when I start an interactive session?",
+    "expected_id": "app.py::Flask.make_shell_context"
+  },
+  {
+    "question": "How do I access the application's global state when I'm not handling a web request?",
+    "expected_id": "app.py::Flask.app_context"
+  },
+  {
+    "question": "How can I set up a context for the program using raw information from the web server?",
+    "expected_id": "ctx.py::AppContext.from_environ"
+  },
+  {
+    "question": "How does the system decide which part of the application handles a specific web address?",
+    "expected_id": "ctx.py::AppContext.match_request"
+  },
+  {
+    "question": "How can I make sure a certain action happens before every single visit to the website, regardless of the destination?",
+    "expected_id": "sansio/blueprints.py::Blueprint.before_app_request"
+  },
+  {
+    "question": "How can I customize the response when a specific failure occurs?",
+    "expected_id": "sansio/scaffold.py::Scaffold.errorhandler"
+  },
+  {
+    "question": "How do I run a terminal command for the application in a test environment?",
+    "expected_id": "testing.py::FlaskCliRunner.invoke"
+  },
+  {
+    "question": "How do I send a user to a different web page?",
+    "expected_id": "sansio/app.py::App.redirect"
+  },
+  {
+    "question": "How can I run some cleanup code after a web call finishes?",
+    "expected_id": "sansio/scaffold.py::Scaffold.teardown_request"
+  },
+  {
+    "question": "How can I show a temporary notification to the user on the next page?",
+    "expected_id": "helpers.py::flash"
+  },
+  {
+    "question": "How do I make an image or a stylesheet available to the browser?",
+    "expected_id": "app.py::Flask.send_static_file"
+  }
+]
