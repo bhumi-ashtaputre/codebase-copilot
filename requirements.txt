@@ -5,3 +5,4 @@ rank-bm25
 networkx
 python-dotenv
 typer
+streamlit

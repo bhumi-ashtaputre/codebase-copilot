@@ -33,8 +33,8 @@ def parse_action(text):
 
 
 class Agent:
-    def __init__(self):
-        self.retriever = Retriever()
+    def __init__(self, retriever=None):
+        self.retriever = retriever or Retriever()
         self.sources = []
 
     def _search(self, query):
