@@ -2,6 +2,10 @@
 
 ![Codebase Copilot chat UI](docs/screenshot.png)
 
+**Live demo:** https://codebase-copilot-rag.streamlit.app
+
+The demo runs on a free host, so it may take a minute to wake up if nobody has used it for a while. Each visitor session is limited to 10 questions.
+
 A RAG-powered assistant that answers questions about a Python codebase, with the exact code it used shown as sources. It chunks code along its structure (AST), builds a call graph, and combines semantic and keyword search before asking an LLM to answer from the retrieved code only.
 
 Built as a learning project, with an evaluation harness used to test each design decision.
