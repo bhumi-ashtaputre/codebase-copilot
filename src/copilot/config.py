@@ -16,4 +16,4 @@ CHROMA_DIR = DATA_DIR / "chroma"
 GRAPH_PATH = DATA_DIR / "graph.json"
 TOP_K = 5
 
-EMBED_CODE = True
+EMBED_CODE = False
