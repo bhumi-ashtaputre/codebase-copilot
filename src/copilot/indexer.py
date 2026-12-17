@@ -22,6 +22,8 @@ def get_model():
 
 
 def chunk_to_text(chunk):
+    if config.EMBED_CODE:
+        return f"{chunk.kind} {chunk.name}\n{chunk.docstring}\n{chunk.code}"
     if chunk.docstring:
         return f"{chunk.kind} {chunk.name}\n{chunk.docstring}"
     return f"{chunk.kind} {chunk.name}\n{chunk.code[:500]}"

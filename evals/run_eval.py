@@ -1,9 +1,12 @@
 import json
+import sys
 from pathlib import Path
 
 from copilot.retriever import Retriever, reciprocal_rank_fusion
 
-QUESTIONS_PATH = Path(__file__).parent / "questions.json"
+QUESTIONS_PATH = Path(__file__).parent / (
+    sys.argv[1] if len(sys.argv) > 1 else "questions.json"
+)
 RESULTS_PATH = Path(__file__).parent / "results.json"
 POOL = 10
 K = 5

@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Which file extensions enable Jinja autoescaping?",
+    "expected_id": "sansio/app.py::App.select_jinja_autoescape"
+  },
+  {
+    "question": "how are request exceptions logged when debugging is disabled",
+    "expected_id": "app.py::Flask.log_exception"
+  },
+  {
+    "question": "how to call an async function synchronously in flask",
+    "expected_id": "app.py::Flask.async_to_sync"
+  },
+  {
+    "question": "how to initialize the flask app logger",
+    "expected_id": "logging.py::create_logger"
+  },
+  {
+    "question": "how to check if a session is a null session",
+    "expected_id": "sessions.py::SessionInterface.is_null_session"
+  },
+  {
+    "question": "how are jinja templates loaded",
+    "expected_id": "sansio/scaffold.py::Scaffold.jinja_loader"
+  },
+  {
+    "question": "How to check if a Flask app context is active?",
+    "expected_id": "ctx.py::has_app_context"
+  },
+  {
+    "question": "How are HTTP exceptions handled in the app?",
+    "expected_id": "app.py::Flask.handle_http_exception"
+  },
+  {
+    "question": "how are teardown_appcontext functions called",
+    "expected_id": "app.py::Flask.do_teardown_appcontext"
+  },
+  {
+    "question": "how are url defaults applied to endpoints?",
+    "expected_id": "sansio/app.py::App.inject_url_defaults"
+  },
+  {
+    "question": "How to run a function when the app context is popped?",
+    "expected_id": "sansio/app.py::App.teardown_appcontext"
+  },
+  {
+    "question": "How do I run async views with WSGI workers?",
+    "expected_id": "app.py::Flask.ensure_sync"
+  },
+  {
+    "question": "how to remove the active context and trigger teardown",
+    "expected_id": "ctx.py::AppContext.pop"
+  },
+  {
+    "question": "how to access current_app and g outside of a request",
+    "expected_id": "app.py::Flask.app_context"
+  },
+  {
+    "question": "how to register a shell context processor?",
+    "expected_id": "sansio/app.py::App.shell_context_processor"
+  },
+  {
+    "question": "how to set default URL values for all view functions?",
+    "expected_id": "sansio/scaffold.py::Scaffold.url_defaults"
+  },
+  {
+    "question": "how to get the python module name from a file path",
+    "expected_id": "cli.py::prepare_import"
+  },
+  {
+    "question": "How to configure the session cookie domain for subdomains?",
+    "expected_id": "sessions.py::SessionInterface.get_cookie_domain"
+  },
+  {
+    "question": "how to get the registered name of the current blueprint",
+    "expected_id": "wrappers.py::Request.blueprint"
+  },
+  {
+    "question": "how to convert a class into a view function for routing",
+    "expected_id": "views.py::View.as_view"
+  }
+]
