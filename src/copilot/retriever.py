@@ -53,7 +53,14 @@ class Retriever:
             self.graph.predecessors(chunk_id)
         )
 
-    def search(self, query, top_k=config.TOP_K, expand=True):
+    def search(
+        self,
+        query,
+        top_k=config.TOP_K,
+        expand=True,
+        expand_from=2,
+        max_neighbors=2,
+    ):
         pool = top_k * 2
         fused = reciprocal_rank_fusion(
             [self.vector_search(query, pool), self.keyword_search(query, pool)]
@@ -63,10 +70,19 @@ class Retriever:
 
         if expand:
             seen = set(top)
-            for chunk_id in top:
-                for neighbor in sorted(self.related(chunk_id)):
+            position = {chunk_id: place for place, chunk_id in enumerate(fused)}
+            for chunk_id in top[:expand_from]:
+                neighbors = sorted(
+                    self.related(chunk_id),
+                    key=lambda n: (position.get(n, len(fused)), n),
+                )
+                added = 0
+                for neighbor in neighbors:
+                    if added >= max_neighbors:
+                        break
                     if neighbor in self.chunks and neighbor not in seen:
                         seen.add(neighbor)
+                        added += 1
                         results.append(
                             {
                                 "chunk": self.chunks[neighbor],
