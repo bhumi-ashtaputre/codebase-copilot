@@ -1,5 +1,7 @@
 # Codebase Copilot
 
+![Codebase Copilot chat UI](docs/screenshot.png)
+
 A RAG-powered assistant that answers questions about a Python codebase, with the exact code it used shown as sources. It chunks code along its structure (AST), builds a call graph, and combines semantic and keyword search before asking an LLM to answer from the retrieved code only.
 
 Built as a learning project, with an evaluation harness used to test each design decision.
