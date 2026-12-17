@@ -6,3 +6,4 @@ __pycache__/
 *.egg-info/
 eval_repos/
 evals/last_run.txt
+evals/*.txt
