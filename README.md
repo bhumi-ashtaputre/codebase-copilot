@@ -101,3 +101,7 @@ src/copilot/
 evals/          question sets and scoring script
 streamlit_app.py
 ```
+
+## Demo data
+
+The bundled demo index (`demo_data/`) is built from the source code of [Flask](https://github.com/pallets/flask), which is released under the BSD-3-Clause license by Pallets.

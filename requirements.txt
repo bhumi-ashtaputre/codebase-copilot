@@ -1,3 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit
 google-genai
 chromadb
 sentence-transformers
@@ -5,4 +8,3 @@ rank-bm25
 networkx
 python-dotenv
 typer
-streamlit

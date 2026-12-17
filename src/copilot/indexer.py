@@ -29,14 +29,7 @@ def chunk_to_text(chunk):
     return f"{chunk.kind} {chunk.name}\n{chunk.code[:500]}"
 
 
-def build_index(repo_path):
-    chunks = parse_repo(repo_path)
-
-    CHUNKS_PATH.write_text(
-        json.dumps([asdict(c) for c in chunks], indent=2), encoding="utf-8"
-    )
-    save_graph(build_graph(chunks))
-
+def build_chroma(chunks):
     texts = [chunk_to_text(c) for c in chunks]
     embeddings = get_model().encode(texts, normalize_embeddings=True).tolist()
 
@@ -63,6 +56,15 @@ def build_index(repo_path):
             for c in chunks
         ],
     )
+
+
+def build_index(repo_path):
+    chunks = parse_repo(repo_path)
+    CHUNKS_PATH.write_text(
+        json.dumps([asdict(c) for c in chunks], indent=2), encoding="utf-8"
+    )
+    save_graph(build_graph(chunks))
+    build_chroma(chunks)
     return chunks
 
 
